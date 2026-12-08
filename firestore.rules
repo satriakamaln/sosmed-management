@@ -1,0 +1,190 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures:
+    //
+    // Collection: leads
+    // Document ID: auto-generated {leadId}
+    // Fields:
+    //   - name: string (required, 1..100 chars) - Lead's full name
+    //   - email: string (required, 3..150 chars, valid email) - Contact email
+    //   - whatsapp: string (required, 5..30 chars) - WhatsApp phone number
+    //   - brandName: string (required, 1..100 chars) - Client brand name
+    //   - packageId: string (required, enum: 'monthly' | 'annual' | 'standard' | 'starter' | 'growth' | 'scale' | 'custom')
+    //   - goals: string (required, 0..1000 chars) - Campaign goals / notes
+    //   - status: string (required, 'new' on create; valid status on admin update)
+    //   - createdAt: timestamp (required, immutable) - Submission timestamp
+    //
+    // Collection: brand_kits
+    // Document ID: {userId} (matches Firebase Auth UID)
+    // Fields:
+    //   - brandName: string (required, 1..100 chars) - Brand name
+    //   - industry: string (required, 1..100 chars) - Industry vertical
+    //   - toneOfVoice: string (required, 1..100 chars) - Brand voice & tone
+    //   - primaryColor: string (required, 4..20 chars) - Brand primary color code
+    //   - targetAudience: string (required, 0..500 chars) - Target audience description
+    //   - updatedAt: timestamp (required) - Last updated timestamp
+    //
+    // Collection: content_items
+    // Document ID: auto-generated {itemId}
+    // Fields:
+    //   - ownerUid: string (required, 1..128 chars, immutable) - Owner Firebase Auth UID
+    //   - title: string (required, 1..150 chars) - Content title
+    //   - platform: string (required, enum: 'Instagram')
+    //   - format: string (required, enum: 'Reels/Video' | 'Carousel' | 'AI Product Photo' | 'Single Post')
+    //   - caption: string (required, 0..2200 chars) - Social media caption
+    //   - aiPrompt: string (required, 0..1000 chars) - AI content generation prompt
+    //   - status: string (required, enum: 'Draft' | 'Waiting Approval' | 'Revision' | 'Approved' | 'Scheduled')
+    //   - scheduledDate: string (required, 0..30 chars) - Scheduled date string
+    //   - revisionNote: string (required, 0..500 chars) - Client/agency revision notes
+    //   - createdAt: timestamp (required, immutable) - Creation timestamp
+    //   - updatedAt: timestamp (required) - Last updated timestamp
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidLead(data) {
+      let requiredFields = [
+        'name', 'email', 'whatsapp', 'brandName',
+        'packageId', 'goals', 'status', 'createdAt'
+      ];
+      return hasOnlyAllowedFields(requiredFields) &&
+        hasRequiredFields(requiredFields) &&
+        isValidString(data.name, 1, 100) &&
+        isValidString(data.email, 3, 150) &&
+        isValidEmail(data.email) &&
+        isValidString(data.whatsapp, 5, 30) &&
+        isValidString(data.brandName, 1, 100) &&
+        data.packageId in ['monthly', 'annual', 'standard', 'starter', 'growth', 'scale', 'custom'] &&
+        isValidString(data.goals, 0, 1000) &&
+        isValidString(data.status, 1, 30) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidBrandKit(data) {
+      let requiredFields = [
+        'brandName', 'industry', 'toneOfVoice',
+        'primaryColor', 'targetAudience', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(requiredFields) &&
+        hasRequiredFields(requiredFields) &&
+        isValidString(data.brandName, 1, 100) &&
+        isValidString(data.industry, 1, 100) &&
+        isValidString(data.toneOfVoice, 1, 100) &&
+        isValidString(data.primaryColor, 4, 20) &&
+        isValidString(data.targetAudience, 0, 500) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContentItem(data) {
+      let requiredFields = [
+        'ownerUid', 'title', 'platform', 'format', 'caption',
+        'aiPrompt', 'status', 'scheduledDate', 'revisionNote',
+        'createdAt', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(requiredFields) &&
+        hasRequiredFields(requiredFields) &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidString(data.title, 1, 150) &&
+        data.platform == 'Instagram' &&
+        data.format in ['Reels/Video', 'Carousel', 'AI Product Photo', 'Single Post'] &&
+        isValidString(data.caption, 0, 2200) &&
+        isValidString(data.aiPrompt, 0, 1000) &&
+        data.status in ['Draft', 'Waiting Approval', 'Revision', 'Approved', 'Scheduled'] &&
+        isValidString(data.scheduledDate, 0, 30) &&
+        isValidString(data.revisionNote, 0, 500) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public lead capture from landing page consultation form; admin manages leads
+    match /leads/{leadId} {
+      allow read: if isAdmin();
+      allow create: if isValidLead(request.resource.data) &&
+        request.resource.data.status == 'new';
+      allow update: if isAdmin() &&
+        isValidLead(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Client brand kits scoped to userId (or admin)
+    match /brand_kits/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if (isOwner(userId) || isAdmin()) &&
+        isValidBrandKit(request.resource.data);
+      allow update: if (isOwner(userId) || isAdmin()) &&
+        isValidBrandKit(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Social media content calendar & approval items
+    match /content_items/{itemId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated() &&
+        (request.resource.data.ownerUid == request.auth.uid || isAdmin()) &&
+        isValidContentItem(request.resource.data);
+      allow update: if isAuthenticated() &&
+        (resource.data.ownerUid == request.auth.uid || isAdmin()) &&
+        areImmutableFieldsUnchanged(['ownerUid', 'createdAt']) &&
+        isValidContentItem(request.resource.data);
+      allow delete: if isAuthenticated() &&
+        (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
