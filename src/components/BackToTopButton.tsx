@@ -28,7 +28,7 @@ export function BackToTopButton({ lang }: BackToTopButtonProps) {
       onClick={scrollToTop}
       aria-label={lang === 'id' ? 'Kembali ke atas' : 'Back to top'}
       title={lang === 'id' ? 'Kembali ke atas' : 'Back to top'}
-      className={`fixed right-6 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-brand-600 text-white shadow-lg transition-all duration-200 hover:bg-brand-700 ${
+      className={`fixed right-6 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-brand-600/70 text-white shadow-lg backdrop-blur-sm transition-all duration-200 hover:bg-brand-700/90 ${
         visible
           ? 'pointer-events-auto translate-y-0 opacity-100'
           : 'pointer-events-none translate-y-3 opacity-0'
