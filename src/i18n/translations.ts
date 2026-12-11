@@ -137,6 +137,51 @@ export const TRANSLATIONS = {
         },
       ],
     },
+    testimonials: {
+      title: 'What Our Clients Say',
+      items: [
+        {
+          id: 't1',
+          name: 'Sarah Mitchell',
+          role: 'Founder, Melbourne Roast Co.',
+          rating: 5,
+          quote:
+            'Our Instagram Feed finally looks cohesive without spending thousands on studio shoots. The 1-click portal saves me hours every week.',
+        },
+        {
+          id: 't2',
+          name: 'Daniel Tan',
+          role: 'Owner, Lumina Skincare AU',
+          rating: 5,
+          quote:
+            'Three of our Reels crossed 100K organic views in the first two months. The hooks feel natural and never robotic.',
+        },
+        {
+          id: 't3',
+          name: 'Chloe Bennett',
+          role: 'Director, Arsiteka Studio',
+          rating: 5,
+          quote:
+            'Consistent carousels brought us 18 qualified enquiries last month alone. Best 250 AUD we spend on marketing.',
+        },
+        {
+          id: 't4',
+          name: 'Liam O’Connor',
+          role: 'Co-Founder, Bondi Surf & Co.',
+          rating: 5,
+          quote:
+            'Super reliable turnaround. Every Reel and Feed post goes live on track while we focus on running the store.',
+        },
+        {
+          id: 't5',
+          name: 'Maya Wijaya',
+          role: 'Founder, Sora Matcha Bar',
+          rating: 5,
+          quote:
+            'They turned simple phone photos of our matcha drinks into editorial visuals that doubled our profile saves.',
+        },
+      ],
+    },
     pricing: {
       title: 'Simple, Transparent Pricing',
       plans: [
@@ -428,6 +473,51 @@ export const TRANSLATIONS = {
           title: 'Auto-Publish & Laporan Growth',
           description:
             'Konten tayang otomatis di jam optimal. Akhir bulan Anda menerima laporan metrik yang jelas dan rencana iterasi berikutnya.',
+        },
+      ],
+    },
+    testimonials: {
+      title: 'Kata Klien Kami',
+      items: [
+        {
+          id: 't1',
+          name: 'Sarah Mitchell',
+          role: 'Founder, Melbourne Roast Co.',
+          rating: 5,
+          quote:
+            'Feed Instagram kami akhirnya terlihat rapi dan estetik tanpa biaya foto studio yang mahal. Portal approval 1-klik menghemat banyak waktu saya.',
+        },
+        {
+          id: 't2',
+          name: 'Daniel Tan',
+          role: 'Owner, Lumina Skincare AU',
+          rating: 5,
+          quote:
+            'Tiga Reels kami tembus 100K+ views organik dalam dua bulan pertama. Skrip hook-nya terasa natural dan tidak kaku seperti bot.',
+        },
+        {
+          id: 't3',
+          name: 'Chloe Bennett',
+          role: 'Director, Arsiteka Studio',
+          rating: 5,
+          quote:
+            'Carousel edukasi yang konsisten mendatangkan 18 prospek serius bulan lalu. Investasi 250 AUD terbaik untuk marketing kami.',
+        },
+        {
+          id: 't4',
+          name: 'Liam O’Connor',
+          role: 'Co-Founder, Bondi Surf & Co.',
+          rating: 5,
+          quote:
+            'Eksekusinya sangat rapi dan tepat waktu. Semua Reels dan Feed tayang sesuai jadwal sementara kami fokus mengurus operasional toko.',
+        },
+        {
+          id: 't5',
+          name: 'Maya Wijaya',
+          role: 'Founder, Sora Matcha Bar',
+          rating: 5,
+          quote:
+            'Foto HP minuman kami disulap menjadi visual editorial yang membuat jumlah saves Instagram naik dua kali lipat.',
         },
       ],
     },

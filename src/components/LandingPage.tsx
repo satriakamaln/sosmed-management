@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
+  Star,
   TrendingUp,
   Wand2,
 } from 'lucide-react';
@@ -24,11 +25,19 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
   const t = TRANSLATIONS[lang];
   const [selectedCategoryIdx, setSelectedCategoryIdx] = useState<number>(0);
   const sliderRef = useRef<HTMLDivElement>(null);
+  const testimonialSliderRef = useRef<HTMLDivElement>(null);
 
   const scrollSlider = (dir: 'prev' | 'next') => {
     const el = sliderRef.current;
     if (!el) return;
     const step = 320;
+    el.scrollBy({ left: dir === 'next' ? step : -step, behavior: 'smooth' });
+  };
+
+  const scrollTestimonialSlider = (dir: 'prev' | 'next') => {
+    const el = testimonialSliderRef.current;
+    if (!el) return;
+    const step = 360;
     el.scrollBy({ left: dir === 'next' ? step : -step, behavior: 'smooth' });
   };
 
@@ -239,8 +248,69 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
         </div>
       </section>
 
+      {/* Testimonials Horizontal Slider */}
+      <section id="testimoni" className="px-4 py-16 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              {t.testimonials.title}
+            </h2>
+
+            <div className="hidden items-center gap-1.5 sm:flex">
+              <button
+                type="button"
+                onClick={() => scrollTestimonialSlider('prev')}
+                aria-label="Previous testimonial slide"
+                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTestimonialSlider('next')}
+                aria-label="Next testimonial slide"
+                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)]"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={testimonialSliderRef}
+            className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 scroll-smooth"
+          >
+            {t.testimonials.items.map((item) => (
+              <article
+                key={item.id}
+                className="flex w-[82vw] shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-md sm:w-[340px]"
+              >
+                <div>
+                  <div
+                    className="flex items-center gap-1 text-amber-400"
+                    aria-label={`${item.rating} out of 5 stars`}
+                  >
+                    {Array.from({ length: item.rating }).map((_, idx) => (
+                      <Star key={idx} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-primary)]">
+                    “{item.quote}”
+                  </p>
+                </div>
+
+                <div className="mt-6 border-t border-[var(--border-color)] pt-4">
+                  <p className="text-sm font-bold">{item.name}</p>
+                  <p className="text-xs text-[var(--text-secondary)]">{item.role}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2 Pricing Plans: Monthly (250 AUD) & Annual (20% Off) */}
-      <section id="harga" className="px-4 py-16 sm:px-6 sm:py-20">
+      <section id="harga" className="border-t border-[var(--border-color)] bg-[var(--bg-muted)]/30 px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.pricing.title}</h2>
