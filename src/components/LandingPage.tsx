@@ -98,28 +98,10 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
       <section id="portfolio" className="px-4 py-12 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">
-            <div className="flex items-center justify-between gap-3">
+            <div>
               <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">
                 {t.portfolio.title}
               </h2>
-              <div className="flex items-center gap-1.5 sm:hidden">
-                <button
-                  type="button"
-                  onClick={() => scrollSlider('prev')}
-                  aria-label="Previous portfolio slide"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollSlider('next')}
-                  aria-label="Next portfolio slide"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -238,12 +220,12 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
               {t.testimonials.title}
             </h2>
 
-            <div className="flex items-center gap-1.5">
+            <div className="hidden items-center gap-1.5 sm:flex">
               <button
                 type="button"
                 onClick={() => scrollTestimonialSlider('prev')}
                 aria-label="Previous testimonial slide"
-                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)] sm:h-9 sm:w-9"
+                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -251,7 +233,7 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
                 type="button"
                 onClick={() => scrollTestimonialSlider('next')}
                 aria-label="Next testimonial slide"
-                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)] sm:h-9 sm:w-9"
+                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
