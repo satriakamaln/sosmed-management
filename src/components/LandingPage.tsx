@@ -1,15 +1,11 @@
 import {
   ArrowRight,
-  Bot,
   CalendarCheck,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Layers,
   Star,
-  TrendingUp,
-  Wand2,
 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { TRANSLATIONS } from '../i18n/translations';
@@ -52,25 +48,25 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
   return (
     <main>
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-[var(--border-color)] px-4 py-16 sm:px-6 sm:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+      <section className="relative overflow-hidden border-b border-[var(--border-color)] px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+          <div className="flex min-w-0 flex-col justify-center lg:col-span-6">
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
               {t.hero.titleStart}{' '}
               <span className="bg-gradient-to-r from-brand-500 to-brand-400 bg-clip-text text-transparent">
                 {t.hero.titleHighlight}
               </span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:mt-5 sm:text-lg">
               {t.hero.subtitle}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <button
                 type="button"
                 onClick={() => onOpenConsult('annual')}
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700 sm:w-auto"
               >
                 {t.hero.ctaPrimary}
                 <ArrowRight className="h-4 w-4" />
@@ -78,66 +74,52 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
               <button
                 type="button"
                 onClick={onOpenPortal}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] px-6 py-3.5 text-sm font-semibold transition hover:bg-[var(--bg-muted)]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] px-6 py-3.5 text-sm font-semibold transition hover:bg-[var(--bg-muted)] sm:w-auto"
               >
                 {t.hero.ctaSecondary}
               </button>
             </div>
           </div>
 
-          {/* Interactive Hero Preview Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xl">
-              <div className="flex items-center gap-2.5 border-b border-[var(--border-color)] pb-4">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500/15 text-brand-500">
-                  <Bot className="h-4 w-4" />
-                </span>
-                <p className="text-sm font-bold">{t.hero.pipelineTitle}</p>
-              </div>
-
-              <div className="mt-4 space-y-3">
-                <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-muted)] p-3.5">
-                  <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="flex items-center gap-1.5 text-brand-500">
-                      <Wand2 className="h-3.5 w-3.5" /> {t.hero.card1Tag}
-                    </span>
-                    <span className="text-emerald-600">{t.hero.card1Status}</span>
-                  </div>
-                  <p className="mt-1.5 text-sm font-semibold">{t.hero.card1Title}</p>
-                </div>
-
-                <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-muted)] p-3.5">
-                  <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="flex items-center gap-1.5 text-brand-400">
-                      <Layers className="h-3.5 w-3.5" /> {t.hero.card2Tag}
-                    </span>
-                    <span className="text-amber-600">{t.hero.card2Status}</span>
-                  </div>
-                  <p className="mt-1.5 text-sm font-semibold">{t.hero.card2Title}</p>
-                </div>
-
-                <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-muted)] p-3.5">
-                  <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="flex items-center gap-1.5 text-emerald-600">
-                      <TrendingUp className="h-3.5 w-3.5" /> {t.hero.card3Tag}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-sm font-bold">{t.hero.card3Metric}</p>
-                </div>
-              </div>
+          {/* Hero Image (on top for mobile/tablet, right column matching height for desktop) */}
+          <div className="order-first min-w-0 lg:order-last lg:col-span-6">
+            <div className="h-full w-full overflow-hidden rounded-3xl">
+              <img
+                src="/heroimage.png"
+                alt="TrendOnTrack Instagram Management & AI Content Creation"
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* Portfolio & Before-After Showcase */}
-      <section id="portfolio" className="px-4 py-16 sm:px-6 sm:py-20">
+      <section id="portfolio" className="px-4 py-12 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">
                 {t.portfolio.title}
               </h2>
+              <div className="flex items-center gap-1.5 sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => scrollSlider('prev')}
+                  aria-label="Previous portfolio slide"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollSlider('next')}
+                  aria-label="Next portfolio slide"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -146,7 +128,7 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategoryIdx(idx)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
                     selectedCategoryIdx === idx
                       ? 'bg-brand-600 text-white'
                       : 'border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -179,12 +161,12 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
 
           <div
             ref={sliderRef}
-            className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 scroll-smooth"
+            className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scroll-smooth sm:mt-10 sm:gap-5"
           >
             {filteredPortfolio.map((item) => (
               <article
                 key={item.id}
-                className="group relative aspect-[9/16] w-[72vw] shrink-0 snap-start overflow-hidden rounded-3xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] shadow-lg sm:w-[270px] lg:w-[285px]"
+                className="group relative aspect-[9/16] w-[72vw] max-w-[285px] shrink-0 snap-start overflow-hidden rounded-3xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] shadow-lg sm:w-[270px] lg:w-[285px]"
               >
                 <img
                   src={item.image}
@@ -249,19 +231,19 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
       </section>
 
       {/* Testimonials Horizontal Slider */}
-      <section id="testimoni" className="px-4 py-16 sm:px-6 sm:py-20">
+      <section id="testimoni" className="px-4 py-12 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">
               {t.testimonials.title}
             </h2>
 
-            <div className="hidden items-center gap-1.5 sm:flex">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => scrollTestimonialSlider('prev')}
                 aria-label="Previous testimonial slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)]"
+                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)] sm:h-9 sm:w-9"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -269,7 +251,7 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
                 type="button"
                 onClick={() => scrollTestimonialSlider('next')}
                 aria-label="Next testimonial slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)]"
+                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-muted)] sm:h-9 sm:w-9"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -278,12 +260,12 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
 
           <div
             ref={testimonialSliderRef}
-            className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 scroll-smooth"
+            className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scroll-smooth sm:mt-10 sm:gap-5"
           >
             {t.testimonials.items.map((item) => (
               <article
                 key={item.id}
-                className="flex w-[82vw] shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-md sm:w-[340px]"
+                className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-md sm:w-[340px] sm:p-6"
               >
                 <div>
                   <div
@@ -310,17 +292,17 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
       </section>
 
       {/* 2 Pricing Plans: Monthly (250 AUD) & Annual (20% Off) */}
-      <section id="harga" className="border-t border-[var(--border-color)] bg-[var(--bg-muted)]/30 px-4 py-16 sm:px-6 sm:py-20">
+      <section id="harga" className="border-t border-[var(--border-color)] bg-[var(--bg-muted)]/30 px-4 py-12 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.pricing.title}</h2>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">{t.pricing.title}</h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-6">
             {t.pricing.plans.map((plan) => (
               <div
                 key={plan.id}
-                className={`relative flex flex-col justify-between rounded-3xl border-2 bg-[var(--bg-surface)] p-8 shadow-md ${
+                className={`relative flex flex-col justify-between rounded-3xl border-2 bg-[var(--bg-surface)] p-6 shadow-md sm:p-8 ${
                   plan.popular
                     ? 'border-brand-500 shadow-xl shadow-brand-500/10'
                     : 'border-[var(--border-color)]'
@@ -403,17 +385,17 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
       </section>
 
       {/* CTA Footer */}
-      <footer className="border-t border-[var(--border-color)] px-4 py-12 sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl bg-brand-600 p-8 text-white sm:flex-row sm:items-center sm:p-10">
+      <footer className="border-t border-[var(--border-color)] px-4 py-10 sm:px-6 sm:py-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl bg-brand-600 p-6 text-white sm:flex-row sm:items-center sm:p-10">
           <div>
-            <h2 className="text-2xl font-bold">{t.footer.title}</h2>
+            <h2 className="text-xl font-bold sm:text-2xl">{t.footer.title}</h2>
             <p className="mt-1 text-sm text-brand-100">{t.footer.subtitle}</p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full flex-wrap gap-3 sm:w-auto">
             <button
               type="button"
               onClick={() => onOpenConsult('annual')}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#e65747] transition hover:bg-[#fef4f2]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#e65747] transition hover:bg-[#fef4f2] sm:w-auto"
             >
               <CalendarCheck className="h-4 w-4" />
               {t.footer.cta}

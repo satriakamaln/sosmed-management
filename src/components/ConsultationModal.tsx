@@ -118,7 +118,7 @@ export function ConsultationModal({
       {...({ closedby: 'any' } as Record<string, string>)}
       aria-labelledby="consult-dialog-title"
       onClose={handleClose}
-      className="w-[min(92vw,34rem)] rounded-2xl p-6 shadow-2xl"
+      className="max-h-[90dvh] w-[min(94vw,34rem)] overflow-y-auto rounded-2xl p-5 shadow-2xl sm:p-6"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
