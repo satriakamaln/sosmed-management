@@ -5,9 +5,13 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Mail,
+  MapPin,
+  MessageCircle,
   Star,
 } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { CONTACT_INFO } from '../data/contactConfig';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { Language, PackageId } from '../types/agency';
 
@@ -362,6 +366,100 @@ export function LandingPage({ lang, onOpenConsult, onOpenPortal }: LandingPagePr
                 </p>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="kontak" className="border-t border-[var(--border-color)] px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{t.contact.title}</h2>
+            <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
+              {t.contact.subtitle}
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="flex items-start gap-3.5 rounded-2xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-sm transition hover:border-brand-500"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-500">
+                <Mail className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[var(--text-secondary)]">
+                  {t.contact.emailLabel}
+                </p>
+                <p className="mt-0.5 truncate text-sm font-bold">{CONTACT_INFO.email}</p>
+              </div>
+            </a>
+
+            <a
+              href={CONTACT_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3.5 rounded-2xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-sm transition hover:border-brand-500"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-500">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[var(--text-secondary)]">
+                  {t.contact.igLabel}
+                </p>
+                <p className="mt-0.5 truncate text-sm font-bold">
+                  {CONTACT_INFO.instagramHandle}
+                </p>
+              </div>
+            </a>
+
+            <a
+              href={CONTACT_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3.5 rounded-2xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-sm transition hover:border-brand-500"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600">
+                <MessageCircle className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[var(--text-secondary)]">
+                  {t.contact.waLabel}
+                </p>
+                <p className="mt-0.5 truncate text-sm font-bold">
+                  {CONTACT_INFO.whatsappDisplay}
+                </p>
+              </div>
+            </a>
+
+            <div className="flex items-start gap-3.5 rounded-2xl border-2 border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-400/15 text-brand-400">
+                <MapPin className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[var(--text-secondary)]">
+                  {t.contact.areaLabel}
+                </p>
+                <p className="mt-0.5 text-sm font-bold">
+                  {lang === 'id' ? CONTACT_INFO.locationId : CONTACT_INFO.locationEn}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

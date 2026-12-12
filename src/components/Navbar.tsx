@@ -67,6 +67,9 @@ export function Navbar({
             <a href="#faq" className="transition hover:text-[var(--text-primary)]">
               {t.faq}
             </a>
+            <a href="#kontak" className="transition hover:text-[var(--text-primary)]">
+              {t.contact}
+            </a>
           </nav>
         )}
 
@@ -171,6 +174,13 @@ export function Navbar({
                 className="rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
               >
                 {t.faq}
+              </a>
+              <a
+                href="#kontak"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
+              >
+                {t.contact}
               </a>
             </nav>
           )}
